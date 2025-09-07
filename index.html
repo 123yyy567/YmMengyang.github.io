@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<html style="color: orange ;">百度bata1.0测试版!</html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>访问百度</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: Arial, sans-serif; text-align: center; }
+        /* 百度Logo容器 */
+        .baidu-logo { margin: 30px 0; }
+        .baidu-logo img { width: 200px; height: auto; }
+        /* 搜索框区域 */
+        .search-box { display: flex; justify-content: center; align-items: center; gap: 10px; max-width: 550px; margin: 0 auto; }
+        .search-input { flex: 1; padding: 12px 15px; border: 1px solid #ddd; border-radius: 24px; font-size: 16px; outline: none; }
+        .search-input:focus { border-color: #4E6EF2; }
+        /* 按钮样式 */
+        .search-btn, .go-baidu-btn { 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 24px; 
+            cursor: pointer; 
+            font-size: 16px; 
+        }
+        .search-btn { background: #4E6EF2; color: white; }
+        .go-baidu-btn { background: #f5f5f5; color: #333; margin-top: 20px; }
+        .go-baidu-btn:hover { background: #eee; }
+    </style>
+</head>
+<body>
+    <!-- 百度Logo（使用百度官网Logo图） -->
+    <div class="baidu-logo">
+        <img src="https://www.baidu.com/img/PCtm_d9c8750bed0b3c7d089fa7d55720d6cf.png" alt="百度Logo">
+    </div>
+
+    <!-- 搜索框（模拟百度搜索） -->
+    <div class="search-box">
+        <input type="text" class="search-input" placeholder="请输入搜索内容">
+        <button class="search-btn" onclick="search()">百度一下</button>
+    </div>
+
+    <!-- 直接访问必应按钮 -->
+    <button class="go-bing-btn" onclick="window.location.href='https://www.bing.com'">
+        直接进入必应官网
+    </button>
+
+    <script>
+        // 模拟搜索功能（点击后跳转到百度搜索结果页）
+        function search() {
+            const input = document.querySelector('.search-input').value;
+            if (input.trim()) {
+                // 拼接百度搜索链接，跳转至结果页
+                window.location.href = `https://www.baidu.com/s?wd=${encodeURIComponent(input)}`;
+            } else {
+                alert('请输入内容后查询.');
+            }
+        }
+        // 支持按回车键触发搜索
+        document.querySelector('.search-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') search();
+        });
+    </script>
+</body>
+</html>
